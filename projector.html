@@ -77,18 +77,18 @@
                     if (e.target.className == 'node') {
             			var node = e.target;
 
-            			$('body').mousemove(function(e) {
+                        body.onmousemove = function(e) {
             				var x = e.pageX;
             				var y = e.pageY;
             				$(node).css('left', x);
             				$(node).css('top', y);
             				dirtyTriangles = true;
-            			});
+                        };
 
-            			$('body').mouseup(function(e) {
-            				$('body').off( "mousemove" );
-            				$('body').off( "mouseup" );
-                        });
+                        body.onmouseup = function(e) {
+                            body.onmousemove = null;
+                            body.onmouseup = null;
+                        };
                     }
                 };
             };
