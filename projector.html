@@ -36,6 +36,7 @@
             var triangles = [];
             var dirtyTriangles = true;
 
+
             window.onload = function() {
             	image = new Image();
             	image.onload = function() {
@@ -72,8 +73,8 @@
                 controls[3].style.left = 25;
                 controls[3].style.top = 250;
 
-            	$('body').mousedown(function(e) {
-            		if ($(e.target).hasClass('node')) {
+                body.onmousedown = function(e) {
+                    if (e.target.className == 'node') {
             			var node = e.target;
 
             			$('body').mousemove(function(e) {
@@ -87,9 +88,9 @@
             			$('body').mouseup(function(e) {
             				$('body').off( "mousemove" );
             				$('body').off( "mouseup" );
-            			});
-            		}
-            	});
+                        });
+                    }
+                };
             };
 
             var draw = function() {
