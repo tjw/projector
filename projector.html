@@ -27,7 +27,6 @@
         	height: 500px;
         }
         </style>
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
         <script type="text/javascript">
             var controls = [];
             var canvas;
@@ -80,8 +79,8 @@
                         body.onmousemove = function(e) {
             				var x = e.pageX;
             				var y = e.pageY;
-            				$(node).css('left', x);
-            				$(node).css('top', y);
+                            node.style.left = x;
+                            node.style.top = y;
             				dirtyTriangles = true;
                         };
 
@@ -138,10 +137,10 @@
             	var subs = 7; // vertical subdivisions
             	var divs = 7; // horizontal subdivisions
 
-            	var p1 = new Point(parseInt($(controls[0]).css('left')) + 6, parseInt($(controls[0]).css('top')) + 6);
-            	var p2 = new Point(parseInt($(controls[1]).css('left')) + 6, parseInt($(controls[1]).css('top')) + 6);
-            	var p3 = new Point(parseInt($(controls[2]).css('left')) + 6, parseInt($(controls[2]).css('top')) + 6);
-            	var p4 = new Point(parseInt($(controls[3]).css('left')) + 6, parseInt($(controls[3]).css('top')) + 6);
+                var p1 = new Point(parseInt(controls[0].style.left) + 6, parseInt(controls[0].style.top) + 6);
+                var p2 = new Point(parseInt(controls[1].style.left) + 6, parseInt(controls[1].style.top) + 6);
+                var p3 = new Point(parseInt(controls[2].style.left) + 6, parseInt(controls[2].style.top) + 6);
+                var p4 = new Point(parseInt(controls[3].style.left) + 6, parseInt(controls[3].style.top) + 6);
 
             	var dx1 = p4.x - p1.x;
             	var dy1 = p4.y - p1.y;
