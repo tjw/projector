@@ -36,10 +36,6 @@
             var triangles = [];
             var dirtyTriangles = true;
 
-            var rand = function(s,e) {
-            	return Math.random() * (e-s) + s;
-            }
-
             window.onload = function() {
             	image = new Image();
             	image.onload = function() {
@@ -64,17 +60,17 @@
             		controls.push(control);
             	}
 
-            	$(controls[0]).css('left', rand(25, 225));
-            	$(controls[0]).css('top', rand(25, 225));
+                controls[0].style.left = 25;
+                controls[0].style.top = 25;
 
-            	$(controls[1]).css('left', rand(250, 475));
-            	$(controls[1]).css('top', rand(25, 225));
+                controls[1].style.left = 250;
+                controls[1].style.top = 25;
 
-            	$(controls[2]).css('left', rand(250, 475));
-            	$(controls[2]).css('top', rand(250, 475));
+                controls[2].style.left = 250;
+                controls[2].style.top = 250;
 
-            	$(controls[3]).css('left', rand(25, 225));
-            	$(controls[3]).css('top', rand(250, 475));
+                controls[3].style.left = 25;
+                controls[3].style.top = 250;
 
             	$('body').mousedown(function(e) {
             		if ($(e.target).hasClass('node')) {
